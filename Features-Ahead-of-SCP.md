@@ -9,4 +9,5 @@ The catalog of what OFP delivers beyond stock SCP.
 | **Sexp tree refactor** | Splits the two duplicate monolithic sexp-tree implementations into one shared `SexpTreeModel` with separate FRED2 / QtFRED UI views; shared annotations model + unified right-click menu. | PR #4 (`6de7a91`) | Approved (unmerged) |
 | **Fix Arrival Distance Checks in QtFRED** | Fixes erroneous warnings in QtFRED regarding arrival distances | PR #8 (`861a4c8`) | Approved (unmerged) |
 | **Fix head ani buttons in QtFRED** | Fixes head ani variant selection buttons in QtFRED | PR #9 (`be08e2d`) | Approved (unmerged) |
+| **Volumetric Nebula Visualizer in QtFRED** | Shows a representation of volumetric nebula in the QtFRED viewport | PR #7 (`553fcfa`) | Approved (unmerged) |
 | **Models for intel entries** | Lets intel (tech-room) entries display 3D models. | PR #3 (`f5260aa`) | OFP-only |
