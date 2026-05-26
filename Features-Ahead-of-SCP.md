@@ -10,4 +10,5 @@ The catalog of what OFP delivers beyond stock SCP.
 | **Fix Arrival Distance Checks in QtFRED** | Fixes erroneous warnings in QtFRED regarding arrival distances | PR #8 (`861a4c8`) | Approved (unmerged) |
 | **Fix head ani buttons in QtFRED** | Fixes head ani variant selection buttons in QtFRED | PR #9 (`be08e2d`) | Approved (unmerged) |
 | **Volumetric Nebula Visualizer in QtFRED** | Shows a representation of volumetric nebula in the QtFRED viewport | PR #7 (`553fcfa`) | Approved (unmerged) |
+| **Clean up Shield System dialog in QtFRED** | Makes the Shield System dialog in QtFRED a batch edit dialog with clear editing paths in the UX | PR #11 (`43d449d`) | Approved (unmerged) |
 | **Models for intel entries** | Lets intel (tech-room) entries display 3D models. | PR #3 (`f5260aa`) | OFP-only |
