@@ -2,10 +2,6 @@
 
 The catalog of what OFP delivers beyond stock SCP.
 
-**Upstream status** - `OFP-only` (not planned for SCP) · `PR open` · `Approved (unmerged)` · `Merged ✓`
-
-| Feature | What it does | OFP | Upstream |
-|---|---|---|---|
-| **Sexp tree refactor** | Splits the two duplicate monolithic sexp-tree implementations into one shared `SexpTreeModel` with separate FRED2 / QtFRED UI views; shared annotations model + unified right-click menu. | PR #4 (`6de7a91`) | Approved (unmerged) |
-| **Support DDS files in QtFRED Image Picker** | The image picker in QtFRED supports DDS files and prevents crashing on squad logos in newer mods. | PR #10 (`cd04e45`) | Approved (unmerged) |
-| **Models for intel entries** | Lets intel (tech-room) entries display 3D models. | PR #3 (`f5260aa`) | OFP-only |
+| Feature | What it does | OFP |
+|---|---|---|
+| **Models for intel entries** | Lets intel (tech-room) entries display 3D models. | PR #3 (`f5260aa`) |
