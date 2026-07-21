@@ -2,7 +2,7 @@
 
 The catalog of what OFP delivers beyond stock SCP.
 
-| Feature | What it does | OFP |
+| Feature | What it does | Commit |
 |---|---|---|
 | **Models for intel entries** | Lets intel (tech-room) entries display 3D models. | [79c8519](https://github.com/ofp-fs2open/fs2open.github.com/commit/79c85193a903a4caeab58566078dec4f1cd74e16) |
 | **MP4 & OGG support for anims** | Video files are now a supported animation type in the UI | [1056720](https://github.com/ofp-fs2open/fs2open.github.com/commit/1056720c8da14e18966fe5c2b5d9fcdcbc65f706) |
