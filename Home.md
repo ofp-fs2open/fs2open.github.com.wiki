@@ -9,3 +9,4 @@ The catalog of what OFP delivers beyond stock SCP.
 | **APNGs support looping keyframes** | APNGs built with AnimStudio can have and fully support looping keyframes | [4cecacb](https://github.com/ofp-fs2open/fs2open.github.com/commit/4cecacb11c0184eeb194c9ce480112b47c090208) |
 | **Full QtFRED Undo System** | All actions in QtFRED are now routed through a full undo/redo system | [f691deb](https://github.com/ofp-fs2open/fs2open.github.com/commit/f691debbdc7439b56ec28313caf16998601afe26) |
 | **Coordinate Points Object Type** | New Coordinate Points objects are 2D rendered shapes that can be targeted by players | [6e394af](https://github.com/ofp-fs2open/fs2open.github.com/commit/6e394af2d469ce34725558281a6a72bbc53b185b) |
+| **Props Feature Upgrades** | Props fully support texture replacement and spawn/despawn sexps | [d2753c1](https://github.com/ofp-fs2open/fs2open.github.com/commit/d2753c1f98e00649cf09add37bd5df7f5e3cfa44) |
