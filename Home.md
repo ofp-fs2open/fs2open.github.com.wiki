@@ -11,14 +11,25 @@ The catalog of what OFP delivers beyond stock SCP.
 
 ## Features
 
+**Engine features** change what a mission or mod can do in the game. Many of them also add editor support, but they are listed here because the game uses them.
+
+**QtFRED features** are editor enhancements: they change how you work in QtFRED, not what the game does.
+
+### Engine
+
 | Feature | What it does | Commit |
 |---|---|---|
 | **Models for intel entries** | Lets intel (tech-room) entries display 3D models. | [79c8519](https://github.com/ofp-fs2open/fs2open.github.com/commit/79c85193a903a4caeab58566078dec4f1cd74e16) |
 | **MP4 & OGG support for anims** | Video files are now a supported animation type in the UI | [1056720](https://github.com/ofp-fs2open/fs2open.github.com/commit/1056720c8da14e18966fe5c2b5d9fcdcbc65f706) |
 | **APNGs support looping keyframes** | APNGs built with AnimStudio can have and fully support looping keyframes | [4cecacb](https://github.com/ofp-fs2open/fs2open.github.com/commit/4cecacb11c0184eeb194c9ce480112b47c090208) |
-| **Full QtFRED Undo System** | All actions in QtFRED are now routed through a full undo/redo system | [f691deb](https://github.com/ofp-fs2open/fs2open.github.com/commit/f691debbdc7439b56ec28313caf16998601afe26) |
 | **Coordinate Points Object Type** | New Coordinate Points objects are 2D rendered shapes that can be targeted by players | [6e394af](https://github.com/ofp-fs2open/fs2open.github.com/commit/6e394af2d469ce34725558281a6a72bbc53b185b) |
 | **Props Feature Upgrades** | Props fully support texture replacement and spawn/despawn sexps | [d2753c1](https://github.com/ofp-fs2open/fs2open.github.com/commit/d2753c1f98e00649cf09add37bd5df7f5e3cfa44) |
-| **QtFRED Background Mouse Drag** | Background elements in QtFRED can be moved around using the mouse | [a4617e0](https://github.com/ofp-fs2open/fs2open.github.com/commit/a4617e0dbbdbbcf4c6efaab6dc13da130f93f792) |
-| **QtFRED Briefing Map Controls** | The briefing map works like the main viewport: mouse orbit/pan/zoom, context menus, box select, and multi-icon drag, nudge and editing | [50ec893](https://github.com/ofp-fs2open/fs2open.github.com/commit/50ec8935f092a0f5038a957e8b67123d129a0afe) |
-| **QtFRED Briefing Editor Stage Hotkeys** | F6 / Shift+F6 step through stages in the Briefing, Command Briefing and Debriefing editors | [38c9d16](https://github.com/ofp-fs2open/fs2open.github.com/commit/38c9d167b56454ae96785dda898e4c6b3f29e953) |
+
+### QtFRED
+
+| Feature | What it does | Commit |
+|---|---|---|
+| **Full Undo System** | All actions in QtFRED are now routed through a full undo/redo system | [f691deb](https://github.com/ofp-fs2open/fs2open.github.com/commit/f691debbdc7439b56ec28313caf16998601afe26) |
+| **Background Mouse Drag** | Background elements in QtFRED can be moved around using the mouse | [a4617e0](https://github.com/ofp-fs2open/fs2open.github.com/commit/a4617e0dbbdbbcf4c6efaab6dc13da130f93f792) |
+| **Briefing Map Controls** | The briefing map works like the main viewport: mouse orbit/pan/zoom, context menus, box select, and multi-icon drag, nudge and editing | [50ec893](https://github.com/ofp-fs2open/fs2open.github.com/commit/50ec8935f092a0f5038a957e8b67123d129a0afe) |
+| **Briefing Editor Stage Hotkeys** | F6 / Shift+F6 step through stages in the Briefing, Command Briefing and Debriefing editors | [38c9d16](https://github.com/ofp-fs2open/fs2open.github.com/commit/38c9d167b56454ae96785dda898e4c6b3f29e953) |
