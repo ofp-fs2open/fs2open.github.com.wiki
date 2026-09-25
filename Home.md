@@ -2,6 +2,14 @@
 
 The catalog of what OFP delivers beyond stock SCP.
 
+## Documentation
+
+- [OFP Tables](OFP-Tables): directory of OFP-only tables and OFP additions to existing tables
+  - [coordinate_points.tbl](coordinate_points.tbl): custom shapes for coordinate points
+- [OFP Lua Scripting](OFP-Lua-Scripting): Lua API added by OFP
+
+## Features
+
 | Feature | What it does | Commit |
 |---|---|---|
 | **Models for intel entries** | Lets intel (tech-room) entries display 3D models. | [79c8519](https://github.com/ofp-fs2open/fs2open.github.com/commit/79c85193a903a4caeab58566078dec4f1cd74e16) |
