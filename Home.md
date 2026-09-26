@@ -34,3 +34,11 @@ The catalog of what OFP delivers beyond stock SCP.
 | **Briefing Map Controls** | The briefing map works like the main viewport: mouse orbit/pan/zoom, context menus, box select, and multi-icon drag, nudge and editing | [50ec893](https://github.com/ofp-fs2open/fs2open.github.com/commit/50ec8935f092a0f5038a957e8b67123d129a0afe) |
 | **Briefing Editor Stage Hotkeys** | F6 / Shift+F6 step through stages in the Briefing, Command Briefing and Debriefing editors | [38c9d16](https://github.com/ofp-fs2open/fs2open.github.com/commit/38c9d167b56454ae96785dda898e4c6b3f29e953) |
 | **Environment Gizmos** | The volumetric nebula and asteroid field can be selected, moved and resized in the viewport with draggable handles, and appear in the Scene Browser | [2a395b7](https://github.com/ofp-fs2open/fs2open.github.com/commit/2a395b7a377414aa98eb652510e922d9aa13be33) |
+
+## Bug Fixes
+
+Fixes for bugs in code OFP shares with SCP. Fixes to OFP's own features are covered by those features.
+
+| Fix | What it fixes | Commit |
+|---|---|---|
+| **QtFRED Weapons dialog Secondary tab** | On a ship with no primary banks (such as a turret-only ship), the Secondary tab showed a greyed-out page and couldn't be edited. | [a9dda2b](https://github.com/ofp-fs2open/fs2open.github.com/commit/a9dda2bf68bbba3bcd2163704032a1acf2e9e009) |
