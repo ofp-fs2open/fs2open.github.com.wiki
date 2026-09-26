@@ -35,6 +35,7 @@ The catalog of what OFP delivers beyond stock SCP.
 | **Briefing Editor Stage Hotkeys** | F6 / Shift+F6 step through stages in the Briefing, Command Briefing and Debriefing editors | [38c9d16](https://github.com/ofp-fs2open/fs2open.github.com/commit/38c9d167b56454ae96785dda898e4c6b3f29e953) |
 | **Environment Gizmos** | The volumetric nebula and asteroid field can be selected, moved and resized in the viewport with draggable handles, and appear in the Scene Browser | [2a395b7](https://github.com/ofp-fs2open/fs2open.github.com/commit/2a395b7a377414aa98eb652510e922d9aa13be33) |
 | **Events Editor Upgrades** | Name filters, a Tree / Graph / Advanced view switcher, an Advanced view that edits events as mission-file text with syntax highlighting (colors customizable in Preferences), and a graph view with Radial, Swimlanes and editable Basic modes | [6cc7379](https://github.com/ofp-fs2open/fs2open.github.com/commit/6cc7379470c226df6619164a738a1afac0b60c12) |
+| **Operator Search Arrow Keys** | In the sexp operator search popup (Space on an operator slot), Up/Down/PageUp/PageDown move the selection while you keep typing, so an operator can be picked without the mouse | [fed93bd](https://github.com/ofp-fs2open/fs2open.github.com/commit/fed93bd496c2c8e0718a5361602331862a032ea9) |
 
 ## Bug Fixes
 
@@ -42,6 +43,7 @@ Fixes for bugs in code OFP shares with SCP. Fixes to OFP's own features are cove
 
 | Fix | What it fixes | Commit |
 |---|---|---|
+| **QtFRED sexp tree Space-to-edit going dead** | After escaping an inline node edit, confirming it unchanged, or pressing Space on a non-editable node, Space, double-click editing, Ctrl+S and the clipboard shortcuts silently stopped working in every sexp tree until some later edit changed text. | [fed93bd](https://github.com/ofp-fs2open/fs2open.github.com/commit/fed93bd496c2c8e0718a5361602331862a032ea9) |
 | **QtFRED Enter key in dialogs** | Pressing Enter in a dialog field clicked the default button, which applied and closed OK/Cancel editors or pressed an unrelated first button (such as Prev in the Ship editor, Add in Background, or Reset to Default in Preferences). Enter now does nothing in editor dialogs unless a button has focus; small pickers and prompts still accept on Enter. | [6f95aad](https://github.com/ofp-fs2open/fs2open.github.com/commit/6f95aad079714356469a4126ca6fb48052d7dd87) |
 | **QtFRED Weapons dialog Secondary tab** | On a ship with no primary banks (such as a turret-only ship), the Secondary tab showed a greyed-out page and couldn't be edited. | [a9dda2b](https://github.com/ofp-fs2open/fs2open.github.com/commit/a9dda2bf68bbba3bcd2163704032a1acf2e9e009) |
 | **QtFRED briefing icons vanish after an instant stage change** | Icons that moved between stages disappeared after a cut, a multi-stage jump, or a stage with a zero camera time, until the camera was moved. A zero move time gave them NaN positions. | [50ec893](https://github.com/ofp-fs2open/fs2open.github.com/commit/50ec8935f092a0f5038a957e8b67123d129a0afe) |
