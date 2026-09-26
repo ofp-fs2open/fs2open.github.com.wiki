@@ -42,5 +42,6 @@ Fixes for bugs in code OFP shares with SCP. Fixes to OFP's own features are cove
 
 | Fix | What it fixes | Commit |
 |---|---|---|
+| **QtFRED Enter key in dialogs** | Pressing Enter in a dialog field clicked the default button, which applied and closed OK/Cancel editors or pressed an unrelated first button (such as Prev in the Ship editor, Add in Background, or Reset to Default in Preferences). Enter now does nothing in editor dialogs unless a button has focus; small pickers and prompts still accept on Enter. | [6f95aad](https://github.com/ofp-fs2open/fs2open.github.com/commit/6f95aad079714356469a4126ca6fb48052d7dd87) |
 | **QtFRED Weapons dialog Secondary tab** | On a ship with no primary banks (such as a turret-only ship), the Secondary tab showed a greyed-out page and couldn't be edited. | [a9dda2b](https://github.com/ofp-fs2open/fs2open.github.com/commit/a9dda2bf68bbba3bcd2163704032a1acf2e9e009) |
 | **QtFRED briefing icons vanish after an instant stage change** | Icons that moved between stages disappeared after a cut, a multi-stage jump, or a stage with a zero camera time, until the camera was moved. A zero move time gave them NaN positions. | [50ec893](https://github.com/ofp-fs2open/fs2open.github.com/commit/50ec8935f092a0f5038a957e8b67123d129a0afe) |
