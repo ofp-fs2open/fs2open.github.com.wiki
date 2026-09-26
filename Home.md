@@ -43,6 +43,7 @@ Fixes for bugs in code OFP shares with SCP. Fixes to OFP's own features are cove
 
 | Fix | What it fixes | Commit |
 |---|---|---|
+| **QtFRED transform bar X/Y/Z fields unusable** | The position/orientation spin boxes below the viewport lost focus the moment they got it, so values couldn't be typed in and Up/Down acted on the viewport. Enter now applies and returns to the viewport; arrow steps still apply live. | [01349be](https://github.com/ofp-fs2open/fs2open.github.com/commit/01349be53cddf98c3a5f7d3f6547aa46d64d1712) |
 | **QtFRED docked ships not moving together** | Dragging, rotating or nudging a docked ship (or moving it from the Orient or Wing editors) left its docked partners behind. | [61abd91](https://github.com/ofp-fs2open/fs2open.github.com/commit/61abd91de41a486e459212384703bb1b7c01f2a2) |
 | **QtFRED Initial Status dockee point list empty** | In Ship Initial Status, selecting a dockpoint left the dockee-point dropdown empty (or listing the wrong ship's points) until the dockee dropdown was changed by hand. | [61abd91](https://github.com/ofp-fs2open/fs2open.github.com/commit/61abd91de41a486e459212384703bb1b7c01f2a2) |
 | **QtFRED sexp tree Space-to-edit going dead** | After escaping an inline node edit, confirming it unchanged, or pressing Space on a non-editable node, Space, double-click editing, Ctrl+S and the clipboard shortcuts silently stopped working in every sexp tree until some later edit changed text. | [fed93bd](https://github.com/ofp-fs2open/fs2open.github.com/commit/fed93bd496c2c8e0718a5361602331862a032ea9) |
