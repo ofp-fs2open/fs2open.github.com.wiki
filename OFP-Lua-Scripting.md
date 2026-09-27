@@ -1,5 +1,5 @@
 > **Revision information**
-> OFP Revision: [327f430](https://github.com/ofp-fs2open/fs2open.github.com/commit/327f430db)
+> OFP Revision: [9d2d6d6](https://github.com/ofp-fs2open/fs2open.github.com/commit/9d2d6d6f1)
 > *Please update the revision when the page is updated. If your edit had nothing to do with new code entries, please do not edit the revision.*
 
 This page covers the Lua scripting API that OFP adds on top of stock FreeSpace Open. The full, always-current reference is the scripting documentation the engine writes itself (run with `-output_scripting`). This page adds context and examples for the OFP-specific parts. Everything else works as described on the [FreeSpace Wiki scripting pages](https://wiki.hard-light.net/index.php/Scripting.tbl).
@@ -46,9 +46,11 @@ Every property below can be read and set. On an invalid handle, reading returns 
 | Member | Type | Description | Invalid-handle value |
 |---|---|---|---|
 | `Name` | `string` | The point's name. SEXPs refer to the point by this name. | `""` |
+| `DisplayName` | `string` | The name shown on the HUD (target box, brackets, escort list) instead of `Name`. Doesn't have to be unique. Empty means the HUD shows `Name`, so set it to `""` to go back to that. | `""` |
 | `Group` | `string` | Free-text label, shown on the HUD target box and brackets in place of a class name. | `""` |
 | `EscortPriority` | `number` | `0` = not on the escort list. Any value above 0 means it is on the list, and higher values sort higher. Setting a negative value stores 0. | `0` |
-| `VisibleInMission` | `boolean` | Whether the shape is drawn in-game (not just in the editor). Also allows target-in-front targeting. Same as the mission flag `visible_in_mission`. | `false` |
+| `VisibleInMission` | `boolean` | Whether the shape is drawn in-game (not just in the editor). Also allows target-in-front targeting. A hidden point can't stay targeted and isn't shown on the escort list. Same as the mission flag `visible_in_mission`. | `false` |
+| `AlwaysRenderLabels` | `boolean` | While the point is visible, the HUD draws its display name and group beside it even when it isn't targeted. Same as the mission flag `always_render_labels`. | `false` |
 | `MultiTeam` | `number` | `-1` = seen by all teams. `0` or higher = seen only by that team in team-vs-team multiplayer. Single player ignores it. Out-of-range values become `-1`. | `-1` |
 
 | Function | Returns | Description |

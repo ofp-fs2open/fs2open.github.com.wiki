@@ -1,5 +1,5 @@
 > **Revision information**
-> OFP Revision: [38c9d16](https://github.com/ofp-fs2open/fs2open.github.com/commit/38c9d167b)
+> OFP Revision: [9d2d6d6](https://github.com/ofp-fs2open/fs2open.github.com/commit/9d2d6d6f1)
 > *Please update the revision when the page is updated. If your edit had nothing to do with new code entries, please do not edit the revision.*
 
 This page lists the SEXP operators that exist only in OFP, and the OFP changes to existing SCP operators. Every other operator works in OFP exactly as documented on the [FreeSpace Wiki SEXP page](https://wiki.hard-light.net/index.php/SEXP). Only the differences are listed here.
@@ -10,7 +10,7 @@ A mission that uses anything on this page needs an OFP build. Stock FreeSpace Op
 
 1. [New operators](#new-operators)
    1. [point-targeted](#point-targeted)
-   2. [toggle-point-visibility](#toggle-point-visibility)
+   2. [alter-point-flag](#alter-point-flag)
 2. [Coordinate points in existing operators](#coordinate-points-in-existing-operators)
 3. [Props in existing operators](#props-in-existing-operators)
    1. [replace-texture](#replace-texture)
@@ -26,7 +26,7 @@ Both new operators work on coordinate points: named locations in a mission that 
 | Operator | Type | Editor category |
 |---|---|---|
 | [point-targeted](#point-targeted) | Boolean | Training |
-| [toggle-point-visibility](#toggle-point-visibility) | Action | Change → Coordinate Manipulation |
+| [alter-point-flag](#alter-point-flag) | Action | Change → Special Effects |
 
 ### point-targeted
 
@@ -44,26 +44,32 @@ True while the player has the coordinate point targeted. This is the coordinate-
 | 2 | Seconds | Optional. The point must have been the player's target for at least this long. |
 
 - False if the point doesn't exist or the player has no target.
-- Target-in-front only picks up points that are drawn in-game (the `visible_in_mission` flag, or [toggle-point-visibility](#toggle-point-visibility)).
+- Target-in-front only picks up points that are drawn in-game (the `visible_in_mission` flag, set in the mission file or with [alter-point-flag](#alter-point-flag)).
 
-### toggle-point-visibility
+### alter-point-flag
 
 **OFP, 26.1:**
 
 ```
-( toggle-point-visibility <true|false> <coordinate point> [<coordinate point> ...] )
+( alter-point-flag <flag> <true|false> <coordinate point> [<coordinate point> ...] )
 ```
 
-Shows or hides one or more coordinate points in-game.
+Sets or clears a flag on one or more coordinate points. This is the coordinate-point version of `alter-ship-flag`.
 
 | # | Argument | Description |
 |---|---|---|
-| 1 | Visible | `true` to show the points, `false` to hide them. **Required.** |
+| 1 | Flag | A coordinate point flag name (see below). The editor lists the valid names. **Required.** |
+| 2 | Set | `true` to set the flag, `false` to clear it. **Required.** |
 | Rest | Coordinate points | One or more points to change. At least one is **required.** |
 
-- Despite the name, it doesn't flip each point's current state. Every listed point is set to the value of the first argument.
-- It sets the same flag as `visible_in_mission` in the mission file (and `VisibleInMission` in [Lua](OFP-Lua-Scripting#coordinatepoint-object)). A visible point is drawn in-game and target-in-front can pick it up. A hidden point is drawn only in the editor.
+| Flag | Effect |
+|---|---|
+| `visible_in_mission` | The point is drawn in-game and target-in-front can pick it up. A hidden point is drawn only in the editor, can't stay targeted (clearing the flag drops it as the player's target), and isn't shown on the escort list. Same as `VisibleInMission` in [Lua](OFP-Lua-Scripting#coordinatepoint-object). |
+| `always_render_labels` | While the point is visible, the HUD draws its display name and group beside it even when it isn't targeted. Same as `AlwaysRenderLabels` in [Lua](OFP-Lua-Scripting#coordinatepoint-object). |
+
+- The flags are the same ones the mission file's `+Flags:` field uses (see [coordinate_points.tbl](coordinate_points.tbl#using-shapes-in-a-mission)).
 - In multiplayer, the change is sent to all clients.
+- This operator replaced `toggle-point-visibility`. A mission that used it needs editing by hand: `( toggle-point-visibility ( true ) "P" )` becomes `( alter-point-flag "visible_in_mission" ( true ) "P" )`.
 
 ---
 
