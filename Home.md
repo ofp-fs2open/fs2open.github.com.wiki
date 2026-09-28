@@ -6,6 +6,7 @@ The catalog of what OFP delivers beyond stock SCP.
 
 - [OFP Tables](OFP-Tables): directory of OFP-only tables and OFP additions to existing tables
   - [coordinate_points.tbl](coordinate_points.tbl): custom shapes for coordinate points
+  - [editor.tbl](editor.tbl): typed custom data fields for missions, campaigns and ships (editor only)
 - [OFP SEXPs](OFP-SEXPs): new SEXP operators and OFP changes to existing ones
 - [OFP Lua Scripting](OFP-Lua-Scripting): Lua API added by OFP
 
