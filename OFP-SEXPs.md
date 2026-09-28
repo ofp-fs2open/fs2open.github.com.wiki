@@ -23,14 +23,18 @@ A mission that uses anything on this page needs an OFP build. Stock FreeSpace Op
 
 Both new operators work on coordinate points: named locations in a mission that can be drawn in-game as a shape and targeted by the player. See [coordinate_points.tbl](coordinate_points.tbl) for their shapes and mission-file fields.
 
-| Operator | Type | Editor category |
-|---|---|---|
-| [point-targeted](#point-targeted) | Boolean | Training |
-| [alter-point-flag](#alter-point-flag) | Action | Change → Special Effects |
+Category and subcategory are where each operator appears in the editor's operator menus.
+
+| Operator | Type | Category | Subcategory |
+|---|---|---|---|
+| [point-targeted](#point-targeted) | Boolean | Training | *(none; Training has no subcategories)* |
+| [alter-point-flag](#alter-point-flag) | Action | Change | Special Effects |
 
 ### point-targeted
 
 **OFP, 26.1:**
+
+**Category:** Training (no subcategory)
 
 ```
 ( point-targeted <coordinate point> [seconds] )
@@ -49,6 +53,8 @@ True while the player has the coordinate point targeted. This is the coordinate-
 ### alter-point-flag
 
 **OFP, 26.1:**
+
+**Category:** Change → Special Effects
 
 ```
 ( alter-point-flag <flag> <true|false> <coordinate point> [<coordinate point> ...] )
