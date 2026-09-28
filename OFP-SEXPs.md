@@ -1,5 +1,5 @@
 > **Revision information**
-> OFP Revision: [9d2d6d6](https://github.com/ofp-fs2open/fs2open.github.com/commit/9d2d6d6f1)
+> OFP Revision: [aac4194](https://github.com/ofp-fs2open/fs2open.github.com/commit/aac4194d3)
 > *Please update the revision when the page is updated. If your edit had nothing to do with new code entries, please do not edit the revision.*
 
 This page lists the SEXP operators that exist only in OFP, and the OFP changes to existing SCP operators. Every other operator works in OFP exactly as documented on the [FreeSpace Wiki SEXP page](https://wiki.hard-light.net/index.php/SEXP). Only the differences are listed here.
@@ -11,6 +11,7 @@ A mission that uses anything on this page needs an OFP build. Stock FreeSpace Op
 1. [New operators](#new-operators)
    1. [point-targeted](#point-targeted)
    2. [alter-point-flag](#alter-point-flag)
+   3. [Ship custom data operators](#ship-custom-data-operators)
 2. [Coordinate points in existing operators](#coordinate-points-in-existing-operators)
 3. [Props in existing operators](#props-in-existing-operators)
    1. [replace-texture](#replace-texture)
@@ -21,7 +22,7 @@ A mission that uses anything on this page needs an OFP build. Stock FreeSpace Op
 
 ## New operators
 
-Both new operators work on coordinate points: named locations in a mission that can be drawn in-game as a shape and targeted by the player. See [coordinate_points.tbl](coordinate_points.tbl) for their shapes and mission-file fields.
+`point-targeted` and `alter-point-flag` work on coordinate points: named locations in a mission that can be drawn in-game as a shape and targeted by the player. See [coordinate_points.tbl](coordinate_points.tbl) for their shapes and mission-file fields. The [ship custom data operators](#ship-custom-data-operators) read and change named values stored on ships.
 
 Category and subcategory are where each operator appears in the editor's operator menus.
 
@@ -29,6 +30,14 @@ Category and subcategory are where each operator appears in the editor's operato
 |---|---|---|---|
 | [point-targeted](#point-targeted) | Boolean | Training | *(none; Training has no subcategories)* |
 | [alter-point-flag](#alter-point-flag) | Action | Change | Special Effects |
+| [ship-custom-data-is](#ship-custom-data-is) | Boolean | Status | Ship Status |
+| [ship-custom-data-has-key](#ship-custom-data-has-key) | Boolean | Status | Ship Status |
+| [ship-custom-data-get-int](#ship-custom-data-get-int) | Number | Status | Ship Status |
+| [ship-custom-data-get-bool](#ship-custom-data-get-bool) | Boolean | Status | Ship Status |
+| [ship-custom-data-set](#ship-custom-data-set) | Action | Change | Ship Status |
+| [ship-custom-data-set-int](#ship-custom-data-set-int) | Action | Change | Ship Status |
+| [ship-custom-data-set-bool](#ship-custom-data-set-bool) | Action | Change | Ship Status |
+| [ship-custom-data-clear](#ship-custom-data-clear) | Action | Change | Ship Status |
 
 ### point-targeted
 
@@ -76,6 +85,113 @@ Sets or clears a flag on one or more coordinate points. This is the coordinate-p
 - The flags are the same ones the mission file's `+Flags:` field uses (see [coordinate_points.tbl](coordinate_points.tbl#using-shapes-in-a-mission)).
 - In multiplayer, the change is sent to all clients.
 - This operator replaced `toggle-point-visibility`. A mission that used it needs editing by hand: `( toggle-point-visibility ( true ) "P" )` becomes `( alter-point-flag "visible_in_mission" ( true ) "P" )`.
+
+### Ship custom data operators
+
+These read and change a ship's [custom data](editor.tbl): named values stored on an individual ship, set in qtFRED's Ship Editor or by these operators. Values are always stored as text; the `-int` and `-bool` variants read and write that text as a number or true/false.
+
+Common rules:
+
+- The **key** argument offers the `#ShipCustomData` keys from [editor.tbl](editor.tbl), plus keys already used on ships in the mission, as a dropdown, but any key can be typed. Keys are case-sensitive and are never checked against the table while the mission runs, so a mistyped key simply reads as missing.
+- **Reads** (`-is`, `-has-key`, `-get-int`, `-get-bool`) wait until the ship has arrived, and stop being evaluated once it has left.
+- **Writes** (`-set`, `-set-int`, `-set-bool`, `-clear`) to a ship that hasn't arrived yet are stored and apply when it arrives. Writes to a ship that has left are ignored. In multiplayer, writes are sent to all clients.
+- Scripts have the same access through [Lua](OFP-Lua-Scripting#ship-custom-data).
+
+#### ship-custom-data-is
+
+**OFP, 26.1:**
+
+**Category:** Status → Ship Status
+
+```
+( ship-custom-data-is <ship> <key> <value> )
+```
+
+True if the ship has the key and its stored text exactly matches the value (case-sensitive). For true/false fields, use [ship-custom-data-get-bool](#ship-custom-data-get-bool), which ignores case.
+
+#### ship-custom-data-has-key
+
+**OFP, 26.1:**
+
+**Category:** Status → Ship Status
+
+```
+( ship-custom-data-has-key <ship> <key> )
+```
+
+True if the ship has the key, whatever its value.
+
+#### ship-custom-data-get-int
+
+**OFP, 26.1:**
+
+**Category:** Status → Ship Status
+
+```
+( ship-custom-data-get-int <ship> <key> )
+```
+
+The key's value as a number. Returns `0` if the key is missing or its value isn't a number.
+
+#### ship-custom-data-get-bool
+
+**OFP, 26.1:**
+
+**Category:** Status → Ship Status
+
+```
+( ship-custom-data-get-bool <ship> <key> )
+```
+
+True if the key's value is `true`, in any capitalization. False for any other value, or if the key is missing.
+
+#### ship-custom-data-set
+
+**OFP, 26.1:**
+
+**Category:** Change → Ship Status
+
+```
+( ship-custom-data-set <ship> <key> <value> )
+```
+
+Sets the key to the given text, overwriting any existing value.
+
+#### ship-custom-data-set-int
+
+**OFP, 26.1:**
+
+**Category:** Change → Ship Status
+
+```
+( ship-custom-data-set-int <ship> <key> <number> )
+```
+
+Sets the key to a number.
+
+#### ship-custom-data-set-bool
+
+**OFP, 26.1:**
+
+**Category:** Change → Ship Status
+
+```
+( ship-custom-data-set-bool <ship> <key> <true|false> )
+```
+
+Sets the key to exactly `true` or `false`, matching what qtFRED writes.
+
+#### ship-custom-data-clear
+
+**OFP, 26.1:**
+
+**Category:** Change → Ship Status
+
+```
+( ship-custom-data-clear <key> <ship> [<ship> ...] )
+```
+
+Removes the key from each listed ship. Ships without the key are unaffected. To remove every key from a ship, use Lua's `ship:clearCustomData()`.
 
 ---
 

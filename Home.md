@@ -24,6 +24,7 @@ The catalog of what OFP delivers beyond stock SCP.
 | **APNGs support looping keyframes** | APNGs built with AnimStudio can have and fully support looping keyframes | [4cecacb](https://github.com/ofp-fs2open/fs2open.github.com/commit/4cecacb11c0184eeb194c9ce480112b47c090208) |
 | **Coordinate Points Object Type** | New Coordinate Points objects are 2D rendered shapes that can be targeted by players | [6e394af](https://github.com/ofp-fs2open/fs2open.github.com/commit/6e394af2d469ce34725558281a6a72bbc53b185b) |
 | **Props Feature Upgrades** | Props fully support texture replacement and spawn/despawn sexps | [d2753c1](https://github.com/ofp-fs2open/fs2open.github.com/commit/d2753c1f98e00649cf09add37bd5df7f5e3cfa44) |
+| **Ship Instance Custom Data** | Individual ships carry named custom data values (e.g. `Bounty = 75`), set in qtFRED and read or changed during the mission by [SEXPs](OFP-SEXPs#ship-custom-data-operators) and [Lua](OFP-Lua-Scripting#ship-custom-data) | [aac4194](https://github.com/ofp-fs2open/fs2open.github.com/commit/aac4194d37093270aefd5f1792058a80340b462c) |
 
 ### QtFRED
 
@@ -36,6 +37,7 @@ The catalog of what OFP delivers beyond stock SCP.
 | **Environment Gizmos** | The volumetric nebula and asteroid field can be selected, moved and resized in the viewport with draggable handles, and appear in the Scene Browser | [2a395b7](https://github.com/ofp-fs2open/fs2open.github.com/commit/2a395b7a377414aa98eb652510e922d9aa13be33) |
 | **Events Editor Upgrades** | Name filters, a Tree / Graph / Advanced view switcher, an Advanced view that edits events as mission-file text with syntax highlighting (colors customizable in Preferences), and a graph view with Radial, Swimlanes and editable Basic modes | [6cc7379](https://github.com/ofp-fs2open/fs2open.github.com/commit/6cc7379470c226df6619164a738a1afac0b60c12) |
 | **Operator Search Arrow Keys** | In the sexp operator search popup (Space on an operator slot), Up/Down/PageUp/PageDown move the selection while you keep typing, so an operator can be picked without the mouse | [fed93bd](https://github.com/ofp-fs2open/fs2open.github.com/commit/fed93bd496c2c8e0718a5361602331862a032ea9) |
+| **Typed Custom Data (editor.tbl)** | A mod can define its mission, campaign and ship custom data fields in [editor.tbl](editor.tbl) with a type, default and description; the Custom Data dialogs check values by type, and new missions, campaigns and ships start with the defaults | [aac4194](https://github.com/ofp-fs2open/fs2open.github.com/commit/aac4194d37093270aefd5f1792058a80340b462c) |
 
 ## Bug Fixes
 

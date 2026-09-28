@@ -1,5 +1,5 @@
 > **Revision information**
-> OFP Revision: [9d2d6d6](https://github.com/ofp-fs2open/fs2open.github.com/commit/9d2d6d6f1)
+> OFP Revision: [aac4194](https://github.com/ofp-fs2open/fs2open.github.com/commit/aac4194d3)
 > *Please update the revision when the page is updated. If your edit had nothing to do with new code entries, please do not edit the revision.*
 
 This page covers the Lua scripting API that OFP adds on top of stock FreeSpace Open. The full, always-current reference is the scripting documentation the engine writes itself (run with `-output_scripting`). This page adds context and examples for the OFP-specific parts. Everything else works as described on the [FreeSpace Wiki scripting pages](https://wiki.hard-light.net/index.php/Scripting.tbl).
@@ -10,11 +10,16 @@ This page covers the Lua scripting API that OFP adds on top of stock FreeSpace O
    1. [mn.CoordinatePoints](#mncoordinatepoints)
    2. [coordinatepoint object](#coordinatepoint-object)
    3. [Coordinate points in other API types](#coordinate-points-in-other-api-types)
-2. [Intel entry tech models](#intel-entry-tech-models)
+2. [Ship custom data](#ship-custom-data)
+   1. [ship:getCustomData](#shipgetcustomdata)
+   2. [ship:setCustomData](#shipsetcustomdata)
+   3. [ship:hasCustomData](#shiphascustomdata)
+   4. [ship:clearCustomData](#shipclearcustomdata)
+3. [Intel entry tech models](#intel-entry-tech-models)
    1. [intelentry:renderTechModel](#intelentryrendertechmodel)
    2. [intelentry:renderTechModel2](#intelentryrendertechmodel2)
-3. [Documentation corrections](#documentation-corrections)
-4. [Sample](#sample)
+4. [Documentation corrections](#documentation-corrections)
+5. [Sample](#sample)
 
 ---
 
@@ -66,6 +71,58 @@ Colour, shape, size and angle are not exposed to Lua. They come from the mission
 
 - **`object`:** any API that hands back a generic object (for example, the player's current target) returns a `coordinatepoint` handle when the object is a coordinate point.
 - **`oswpt`:** SEXP arguments that accept a ship/wing/waypoint/team can also hold a coordinate point. On such an argument, `getType()` returns `"coordinatepoint"` and `get()` returns the `coordinatepoint` handle.
+
+---
+
+## Ship custom data
+
+Ships can carry named [custom data](editor.tbl) values, set in qtFRED's Ship Editor, by [SEXPs](OFP-SEXPs#ship-custom-data-operators), or by these methods. Values are always strings. A key exists only if the mission saved it or a SEXP or script set it; editor.tbl defaults are editor-only and are not applied at runtime.
+
+### ship:getCustomData
+
+**OFP, 26.1:**
+
+```
+string ship:getCustomData(string key, [string defaultValue = ""])
+```
+
+- Returns the stored value, or `defaultValue` if the key isn't set.
+- Returns `defaultValue` for an invalid ship handle.
+
+### ship:setCustomData
+
+**OFP, 26.1:**
+
+```
+boolean ship:setCustomData(string key, [string value])
+```
+
+- Sets the key to `value`. With no value, removes the key.
+- Returns `false` for an invalid ship handle, otherwise `true`.
+
+### ship:hasCustomData
+
+**OFP, 26.1:**
+
+```
+boolean ship:hasCustomData([string key])
+```
+
+- With a key: whether that key is set. Without: whether the ship has any custom data.
+- Returns `false` for an invalid ship handle.
+
+### ship:clearCustomData
+
+**OFP, 26.1:**
+
+```
+boolean ship:clearCustomData([string key])
+```
+
+- With a key: removes it. Without: removes every key.
+- Returns `false` for an invalid ship handle, otherwise `true`.
+
+Changes made through Lua are local: unlike the SEXP writes, they are not sent to other players in multiplayer.
 
 ---
 
@@ -127,6 +184,19 @@ for i = 1, #mn.CoordinatePoints do
             cp:addToEscortList()
         end
     end
+end
+```
+
+Read a ship's custom data, with a fallback when it isn't set:
+
+```lua
+local ship = mn.Ships["Alpha 1"]
+if ship:isValid() then
+    local bounty = tonumber(ship:getCustomData("Bounty", "0"))
+    if ship:getCustomData("Veteran") == "true" then
+        bounty = bounty * 2
+    end
+    ship:setCustomData("Bounty", tostring(bounty))
 end
 ```
 

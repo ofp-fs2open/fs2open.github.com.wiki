@@ -1,5 +1,5 @@
 > **Revision information**
-> OFP Revision: [327f430](https://github.com/ofp-fs2open/fs2open.github.com/commit/327f430db)
+> OFP Revision: [aac4194](https://github.com/ofp-fs2open/fs2open.github.com/commit/aac4194d3)
 > *Please update the revision when the page is updated. If your edit had nothing to do with new code entries, please do not edit the revision.*
 
 This page lists the tables that exist only in OFP, and the fields OFP adds to existing SCP tables. Every standard FreeSpace Open table works in OFP exactly as documented on the [FreeSpace Wiki](https://wiki.hard-light.net/index.php/Tables). Only the differences are listed here.
@@ -20,6 +20,7 @@ This page lists the tables that exist only in OFP, and the fields OFP adds to ex
 | Table | Modular extension | Code | Purpose |
 |---|---|---|---|
 | [coordinate_points.tbl](coordinate_points.tbl)\* | `xxx-cps.tbm` | /coordinate_points/coordinate_shapes.cpp | Custom 2D shapes for coordinate points |
+| [editor.tbl](editor.tbl)\* | `xxx-edt.tbm` | /mission/missionparse.cpp | Custom data fields for missions, campaigns and ships (editor only) |
 
 ---
 

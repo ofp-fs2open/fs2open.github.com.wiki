@@ -10,6 +10,7 @@
 | Table | Code |
 |---|---|
 | [coordinate_points.tbl](coordinate_points.tbl)\* | /coordinate_points/coordinate_shapes.cpp |
+| [editor.tbl](editor.tbl)\* | /mission/missionparse.cpp |
 
 See [OFP Tables](OFP-Tables) for OFP additions to existing SCP tables.
 </details>
