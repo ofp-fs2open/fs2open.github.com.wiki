@@ -1,5 +1,5 @@
 > **Revision information**
-> OFP Revision: [aac4194](https://github.com/ofp-fs2open/fs2open.github.com/commit/aac4194d3)
+> OFP Revision: [f19b4b0](https://github.com/ofp-fs2open/fs2open.github.com/commit/f19b4b0d1)
 > *Please update the revision when the page is updated. If your edit had nothing to do with new code entries, please do not edit the revision.*
 
 <details>
@@ -28,7 +28,7 @@ This table is one of the Modular Tables and can be extended with **xxx-edt.tbm**
 1. [Format](#format)
 2. [Sections](#sections)
 3. [Fields](#fields)
-   1. [+Key:](#key)
+   1. [$Key:](#key)
    2. [+Type:](#type)
    3. [+Default:](#default)
    4. [+Description:](#description)
@@ -44,7 +44,7 @@ This table is one of the Modular Tables and can be extended with **xxx-edt.tbm**
 
 - Up to three sections, `#MissionCustomData`, `#CampaignCustomData` and `#ShipCustomData`, each ending with `#End`.
 - Sections can appear in any order, and any of them can be left out.
-- Each section holds any number of entries, each beginning with `+Key:`.
+- Each section holds any number of entries, each beginning with `$Key:`.
 
 ## Sections
 
@@ -56,11 +56,12 @@ This table is one of the Modular Tables and can be extended with **xxx-edt.tbm**
 
 ## Fields
 
-### +Key:
+### $Key:
 
 **OFP, 26.1:**
 - The field's name. Scripts and SEXPs refer to the value by it.
 - Keys can't contain spaces or tabs.
+- Keys are unique within a section, like `$Name:` in the object tables. Repeating a key that already exists (typically in a `*-edt.tbm`) modifies that entry: any field left out, including `+Type:`, keeps its current value. Repeating a key within the same file gives a warning.
 - **Syntax:** *String*
 - **Required.**
 
@@ -70,7 +71,7 @@ This table is one of the Modular Tables and can be extended with **xxx-edt.tbm**
 - `string`, `int` or `bool`. Controls how the editor lets you enter the value: plain text, whole numbers only, or a true/false dropdown.
 - An unknown type gives a warning and is treated as `string`.
 - **Syntax:** *String*
-- **Required.**
+- **Required** for a new key; optional when modifying an existing one.
 
 ### +Default:
 
@@ -104,7 +105,7 @@ Closes each section.
 ## Loading rules
 
 - The editor loads `editor.tbl` and then every `*-edt.tbm`, once at startup, before scripts run.
-- Entries from modular tables are added to those from `editor.tbl`.
+- Entries from modular tables are added to those from `editor.tbl`; a key that already exists is modified instead (see [$Key:](#key)).
 
 ## Ship custom data in the mission file
 
@@ -124,12 +125,12 @@ Each `+Val:` line is the key, a space, then the value (the rest of the line).
 ```
 #MissionCustomData
 
-+Key:         Theater
+$Key:         Theater
 +Type:        string
 +Default:     Aquitaine
 +Description: Operational theater shown in the briefing.
 
-+Key:         HardMode
+$Key:         HardMode
 +Type:        bool
 +Default:     false
 
@@ -137,7 +138,7 @@ Each `+Val:` line is the key, a space, then the value (the rest of the line).
 
 #CampaignCustomData
 
-+Key:         Act
+$Key:         Act
 +Type:        int
 +Default:     1
 +Description: Current campaign act.
@@ -146,16 +147,16 @@ Each `+Val:` line is the key, a space, then the value (the rest of the line).
 
 #ShipCustomData
 
-+Key:         Bounty
+$Key:         Bounty
 +Type:        int
 +Default:     50
 +Description: Credits paid for the kill.
 
-+Key:         Role
+$Key:         Role
 +Type:        string
 +Default:     escort
 
-+Key:         Veteran
+$Key:         Veteran
 +Type:        bool
 +Default:     false
 
