@@ -9,6 +9,8 @@
 - [OFP Tables](OFP-Tables)
   - [coordinate_points.tbl](coordinate_points.tbl)
   - [editor.tbl](editor.tbl)
+    - [Settings](editor.tbl#settings)
+    - [Custom data](editor.tbl#custom-data-sections)
   - [Additions to existing tables](OFP-Tables#additions-to-existing-tables)
 
 **SEXPs**

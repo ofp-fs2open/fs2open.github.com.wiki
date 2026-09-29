@@ -6,7 +6,7 @@ The catalog of what OFP delivers beyond stock SCP.
 
 - [OFP Tables](OFP-Tables): directory of OFP-only tables and OFP additions to existing tables
   - [coordinate_points.tbl](coordinate_points.tbl): custom shapes for coordinate points
-  - [editor.tbl](editor.tbl): typed custom data fields for missions, campaigns and ships (editor only)
+  - [editor.tbl](editor.tbl): editor settings and typed custom data fields for missions, campaigns and ships (editor only)
 - [OFP SEXPs](OFP-SEXPs): new SEXP operators and OFP changes to existing ones
 - [OFP Lua Scripting](OFP-Lua-Scripting): Lua API added by OFP
 
@@ -39,6 +39,7 @@ The catalog of what OFP delivers beyond stock SCP.
 | **Events Editor Upgrades** | Name filters, a Tree / Graph / Advanced view switcher, an Advanced view that edits events as mission-file text with syntax highlighting (colors customizable in Preferences), and a graph view with Radial, Swimlanes and editable Basic modes | [6cc7379](https://github.com/ofp-fs2open/fs2open.github.com/commit/6cc7379470c226df6619164a738a1afac0b60c12) |
 | **Operator Search Arrow Keys** | In the sexp operator search popup (Space on an operator slot), Up/Down/PageUp/PageDown move the selection while you keep typing, so an operator can be picked without the mouse | [fed93bd](https://github.com/ofp-fs2open/fs2open.github.com/commit/fed93bd496c2c8e0718a5361602331862a032ea9) |
 | **Typed Custom Data (editor.tbl)** | A mod can define its mission, campaign and ship custom data fields in [editor.tbl](editor.tbl) with a type, default and description; the Custom Data dialogs check values by type, and new missions, campaigns and ships start with the defaults | [aac4194](https://github.com/ofp-fs2open/fs2open.github.com/commit/aac4194d37093270aefd5f1792058a80340b462c) |
+| **Editor Settings (editor.tbl)** | The editor-only game_settings.tbl `#FRED SETTINGS` entries (message head anis, scripting in FRED, Music Player ignore list, spacemouse curves) can be set in [editor.tbl](editor.tbl#settings) and its modular tables; game_settings.tbl still works | [82e03a2](https://github.com/ofp-fs2open/fs2open.github.com/commit/82e03a20181199e8ef3ff88c78c12b32d83d6c3c) |
 | **Error Checker Copy & Go To** | Each error checker result has a copy button and there is a Copy All button for sharing reports; results tied to a ship, wing, waypoint, coordinate point, event or goal have a Go to button that closes the checker, selects the item and opens its editor | [12c9e57](https://github.com/ofp-fs2open/fs2open.github.com/commit/12c9e57b33c7a5adb54b8e0816b70d72be52286f) |
 
 ## Bug Fixes

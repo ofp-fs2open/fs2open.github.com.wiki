@@ -1,5 +1,5 @@
 > **Revision information**
-> OFP Revision: [f19b4b0](https://github.com/ofp-fs2open/fs2open.github.com/commit/f19b4b0d1)
+> OFP Revision: [82e03a2](https://github.com/ofp-fs2open/fs2open.github.com/commit/82e03a201)
 > *Please update the revision when the page is updated. If your edit had nothing to do with new code entries, please do not edit the revision.*
 
 <details>
@@ -15,7 +15,7 @@
 See [OFP Tables](OFP-Tables) for OFP additions to existing SCP tables.
 </details>
 
-The **editor.tbl** defines the **custom data** fields a mod expects its missions, campaigns and ships to use: each field's name, type, default value and description.
+The **editor.tbl** configures the mission editors for a mod: editor **settings**, and the **custom data** fields the mod expects its missions, campaigns and ships to use (each field's name, type, default value and description).
 
 Custom data is a set of named values attached to a mission, a campaign, or an individual ship. It has no built-in effect on gameplay; scripts and SEXPs read it. Ship custom data is the headline use: a ship can carry values like `Bounty = 75`, `Role = escort` or `Veteran = true`, set in qtFRED and changed during the mission by [SEXPs](OFP-SEXPs#ship-custom-data-operators) and [Lua](OFP-Lua-Scripting#ship-custom-data). This table is optional: without it, custom data still works as free-form text.
 
@@ -26,27 +26,83 @@ This table is one of the Modular Tables and can be extended with **xxx-edt.tbm**
 ## Contents
 
 1. [Format](#format)
-2. [Sections](#sections)
-3. [Fields](#fields)
+2. [#Settings](#settings)
+   1. [$Disable Hard Coded Message Head Ani Files:](#disable-hard-coded-message-head-ani-files)
+   2. [$Add Message Head Ani Files:](#add-message-head-ani-files)
+   3. [$Enable scripting in FRED:](#enable-scripting-in-fred)
+   4. [$Ignore Music Files In Music Player:](#ignore-music-files-in-music-player)
+   5. [$FRED spacemouse nonlinearities:](#fred-spacemouse-nonlinearities)
+3. [Custom data sections](#custom-data-sections)
+4. [Custom data fields](#custom-data-fields)
    1. [$Key:](#key)
    2. [+Type:](#type)
    3. [+Default:](#default)
    4. [+Description:](#description)
-4. [#End](#end)
-5. [What the editor does with it](#what-the-editor-does-with-it)
-6. [Loading rules](#loading-rules)
-7. [Ship custom data in the mission file](#ship-custom-data-in-the-mission-file)
-8. [Sample](#sample)
+5. [#End](#end)
+6. [What the editor does with custom data](#what-the-editor-does-with-custom-data)
+7. [Loading rules](#loading-rules)
+8. [Ship custom data in the mission file](#ship-custom-data-in-the-mission-file)
+9. [Sample](#sample)
 
 ---
 
 ## Format
 
-- Up to three sections, `#MissionCustomData`, `#CampaignCustomData` and `#ShipCustomData`, each ending with `#End`.
-- Sections can appear in any order, and any of them can be left out.
-- Each section holds any number of entries, each beginning with `$Key:`.
+- Up to four sections, each ending with `#End`: `#Settings`, then the custom data sections `#MissionCustomData`, `#CampaignCustomData` and `#ShipCustomData`.
+- By convention `#Settings` comes first. The editor accepts the sections in any order, and any of them can be left out, so a `*-edt.tbm` can hold just the one section it changes.
+- Each custom data section holds any number of entries, each beginning with `$Key:`.
 
-## Sections
+## #Settings
+
+Editor settings. These are the same entries as the `#FRED SETTINGS` section of `game_settings.tbl`, which the editors still read (first), so mods that also target SCP keep working:
+
+- **Single values** (true/false and numbers): the last file read wins. `editor.tbl` overrides `game_settings.tbl`, and a later `*-edt.tbm` overrides `editor.tbl`.
+- **Name lists** (`+Head:`, `+File:`): every file adds to the list. A name already listed, in any table, is skipped (case and file extension are ignored).
+- The entries must appear in the order below; each one is optional.
+- `$FRED Briefing window resolution:` (FRED2 only) and `$Skybox internal depth consistency:` (a rendering setting) remain in `game_settings.tbl` only.
+
+### $Disable Hard Coded Message Head Ani Files:
+
+**OFP, 26.1:**
+- Removes the built-in head animations from the head ani list in the Events editor's message properties, leaving only the mod's own heads.
+- **Syntax:** *Boolean*
+- Optional. Default: false.
+
+### $Add Message Head Ani Files:
+
+**OFP, 26.1:**
+- Adds head animations to that list, one `+Head:` line each. The file extension is optional.
+- **Syntax:**
+  - `+Head:` *String*, repeated
+- Optional.
+
+### $Enable scripting in FRED:
+
+**OFP, 26.1:**
+- Runs the mod's scripts in the editors, for example so Lua SEXPs appear in the SEXP menus and On Game Init hooks can register custom data with `mn.addDefaultCustomData()`.
+- Off by default because many mods' scripts aren't written to run in the editor.
+- **Syntax:** *Boolean*
+- Optional. Default: false.
+
+### $Ignore Music Files In Music Player:
+
+**OFP, 26.1:**
+- Hides music files from the editor's Music Player, one `+File:` line each. The file extension is optional.
+- **Syntax:**
+  - `+File:` *String*, repeated
+- Optional.
+
+### $FRED spacemouse nonlinearities:
+
+**OFP, 26.1:**
+- Response curve of a 3D mouse (spacemouse) for the viewport camera, per axis: the input is raised to the exponent, then multiplied by the scale.
+- Axes, in this order: `Sideways`, `Forwards`, `Upwards`, `Pitch`, `Bank`, `Heading`. Each axis has an exponent and a scale field; any field can be left out, and only the fields given change.
+- **Syntax:**
+  - `+<Axis> exponent:` *Float*
+  - `+<Axis> scale:` *Float*
+- Optional.
+
+## Custom data sections
 
 | Section | Applies to | Edited in qtFRED from |
 |---|---|---|
@@ -54,7 +110,7 @@ This table is one of the Modular Tables and can be extended with **xxx-edt.tbm**
 | `#CampaignCustomData` | the campaign | Campaign Editor → Custom Data |
 | `#ShipCustomData` | each individual ship | Ship Editor → Custom Data |
 
-## Fields
+## Custom data fields
 
 ### $Key:
 
@@ -92,9 +148,9 @@ This table is one of the Modular Tables and can be extended with **xxx-edt.tbm**
 
 ## #End
 
-Closes each section.
+Closes each section, including `#Settings`.
 
-## What the editor does with it
+## What the editor does with custom data
 
 - **Defaults:** a new mission gets every `#MissionCustomData` key, a new campaign (and one opened without them) gets the missing `#CampaignCustomData` keys, and a newly placed ship gets every `#ShipCustomData` key, each at its default. Missions and ships loaded from a file keep exactly the keys that were saved.
 - **The Custom Data dialog** uses the table for its value control (text, number-only, or true/false), key completion, the description box and Reset to Default.
@@ -104,7 +160,7 @@ Closes each section.
 
 ## Loading rules
 
-- The editor loads `editor.tbl` and then every `*-edt.tbm`, once at startup, before scripts run.
+- The editor loads `editor.tbl` and then every `*-edt.tbm`, once at startup: after `game_settings.tbl`, and before scripts run (which is why `$Enable scripting in FRED:` works here).
 - Entries from modular tables are added to those from `editor.tbl`; a key that already exists is modified instead (see [$Key:](#key)).
 
 ## Ship custom data in the mission file
@@ -123,6 +179,21 @@ Each `+Val:` line is the key, a space, then the value (the rest of the line).
 ## Sample
 
 ```
+#Settings
+
+$Disable Hard Coded Message Head Ani Files: false
+$Add Message Head Ani Files:
+	+Head: Head-Kilo1
+	+Head: Head-Kilo2
+$Enable scripting in FRED: true
+$Ignore Music Files In Music Player:
+	+File: Credits_Theme
+$FRED spacemouse nonlinearities:
+	+Pitch exponent: 2.0
+	+Pitch scale: 0.75
+
+#End
+
 #MissionCustomData
 
 $Key:         Theater

@@ -20,7 +20,7 @@ This page lists the tables that exist only in OFP, and the fields OFP adds to ex
 | Table | Modular extension | Code | Purpose |
 |---|---|---|---|
 | [coordinate_points.tbl](coordinate_points.tbl)\* | `xxx-cps.tbm` | /coordinate_points/coordinate_shapes.cpp | Custom 2D shapes for coordinate points |
-| [editor.tbl](editor.tbl)\* | `xxx-edt.tbm` | /mission/missionparse.cpp | Custom data fields for missions, campaigns and ships (editor only) |
+| [editor.tbl](editor.tbl)\* | `xxx-edt.tbm` | /mission/missionparse.cpp | Editor settings, and custom data fields for missions, campaigns and ships (editor only) |
 
 ---
 
