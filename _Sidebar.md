@@ -11,6 +11,7 @@
   - [editor.tbl](editor.tbl)
     - [Settings](editor.tbl#settings)
     - [Custom data](editor.tbl#custom-data-sections)
+  - [generated_nebula.tbl](generated_nebula.tbl)
   - [Additions to existing tables](OFP-Tables#additions-to-existing-tables)
 
 **SEXPs**
