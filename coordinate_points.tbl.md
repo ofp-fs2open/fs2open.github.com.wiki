@@ -122,7 +122,7 @@ Coordinate points go in the mission file's `#Coordinate Points` section, after `
 | `$Name:` | The point's name. SEXPs and scripts refer to the point by it. **Required.** | — |
 | `+Display Name:` | The name the HUD shows (target box, brackets, escort list) instead of `$Name:`. Doesn't have to be unique. Saved as a translatable `XSTR`. | *(shows `$Name:`)* |
 | `$Location:` | Position in the world. **Required.** | — |
-| `+Group:` | A free-text label. It is shown on the HUD target box and target brackets where a ship's class name would normally appear. It has no other effect. Saved as a translatable `XSTR`. | *(empty)* |
+| `+Category:` | A free-text label. It is shown on the HUD target box and target brackets where a ship's class name would normally appear. It has no other effect. Saved as a translatable `XSTR`. Called `+Group:` before OFP's selection groups took that name. | *(empty)* |
 | `+Color:` | `( R G B )` or `( R G B A )`, each from 0 to 255. | `255 255 255 255` |
 | `+Shape:` | `NGon`, `Star`, or the `$Name:` of a tabled shape. The older aliases `Triangle`, `Diamond` and `Pentagon` mean `NGon` with 3, 4 and 5 sides. An unknown name falls back to a triangle (`NGon`, 3 sides), with a warning. | `NGon` |
 | `+Sides:` | Number of sides for `NGon`, from 3 to 32. | `4` |
@@ -132,8 +132,9 @@ Coordinate points go in the mission file's `#Coordinate Points` section, after `
 | `+Size:` | Size multiplier, from 0.25 to 8.0. | `1.0` |
 | `+Escort Priority:` | `0` = not on the escort list. Any value above 0 puts the point on the escort list, and higher values sort higher. | `0` |
 | `+Multi Team:` | `-1` = seen by all teams. `0` or higher = seen only by that team in team-vs-team multiplayer. Single player ignores it. | `-1` |
-| `+Flags:` | Any of: `"visible_in_mission"` makes the shape draw in-game, not just in the editor, and lets the player target it with target-in-front. A point without it can't stay targeted and isn't shown on the escort list. `"always_render_labels"` makes the HUD draw the point's display name and group beside it while it's visible, even when it isn't targeted. Change them during a mission with [alter-point-flag](OFP-SEXPs#alter-point-flag). | *(none)* |
+| `+Flags:` | Any of: `"visible_in_mission"` makes the shape draw in-game, not just in the editor, and lets the player target it with target-in-front. A point without it can't stay targeted and isn't shown on the escort list. `"always_render_labels"` makes the HUD draw the point's display name and category beside it while it's visible, even when it isn't targeted. Change them during a mission with [alter-point-flag](OFP-SEXPs#alter-point-flag). | *(none)* |
 | `+Layer:` | qtFRED view layer. Editor only. | `Default` |
+| `+Group:` | qtFRED selection groups, as a number with one bit per group (group N is bit N-1). Editor only. | *(none)* |
 
 Values outside the ranges above are clamped.
 
@@ -189,7 +190,7 @@ A mission coordinate point using the Arrow shape, rotated to point right:
 
 $Name: Rally Alpha
 $Location: 1200.0, 0.0, 4500.0
-+Group: Rally Point
++Category: Rally Point
 +Color: ( 80 200 255 220 )
 +Shape: Arrow
 +Angle: -90

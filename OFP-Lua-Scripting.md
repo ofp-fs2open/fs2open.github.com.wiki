@@ -52,10 +52,10 @@ Every property below can be read and set. On an invalid handle, reading returns 
 |---|---|---|---|
 | `Name` | `string` | The point's name. SEXPs refer to the point by this name. | `""` |
 | `DisplayName` | `string` | The name shown on the HUD (target box, brackets, escort list) instead of `Name`. Doesn't have to be unique. Empty means the HUD shows `Name`, so set it to `""` to go back to that. | `""` |
-| `Group` | `string` | Free-text label, shown on the HUD target box and brackets in place of a class name. | `""` |
+| `Category` | `string` | Free-text label, shown on the HUD target box and brackets in place of a class name. | `""` |
 | `EscortPriority` | `number` | `0` = not on the escort list. Any value above 0 means it is on the list, and higher values sort higher. Setting a negative value stores 0. | `0` |
 | `VisibleInMission` | `boolean` | Whether the shape is drawn in-game (not just in the editor). Also allows target-in-front targeting. A hidden point can't stay targeted and isn't shown on the escort list. Same as the mission flag `visible_in_mission`. | `false` |
-| `AlwaysRenderLabels` | `boolean` | While the point is visible, the HUD draws its display name and group beside it even when it isn't targeted. Same as the mission flag `always_render_labels`. | `false` |
+| `AlwaysRenderLabels` | `boolean` | While the point is visible, the HUD draws its display name and category beside it even when it isn't targeted. Same as the mission flag `always_render_labels`. | `false` |
 | `MultiTeam` | `number` | `-1` = seen by all teams. `0` or higher = seen only by that team in team-vs-team multiplayer. Single player ignores it. Out-of-range values become `-1`. | `-1` |
 
 | Function | Returns | Description |
@@ -177,7 +177,7 @@ List every coordinate point, and put the visible ones on the escort list:
 for i = 1, #mn.CoordinatePoints do
     local cp = mn.CoordinatePoints[i]
     if cp:isValid() then
-        ba.print(string.format("%s [%s] at %s\n", cp.Name, cp.Group, tostring(cp.Position)))
+        ba.print(string.format("%s [%s] at %s\n", cp.Name, cp.Category, tostring(cp.Position)))
 
         if cp.VisibleInMission and cp.EscortPriority == 0 then
             cp.EscortPriority = 10

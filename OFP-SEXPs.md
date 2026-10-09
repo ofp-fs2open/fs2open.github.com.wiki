@@ -80,7 +80,7 @@ Sets or clears a flag on one or more coordinate points. This is the coordinate-p
 | Flag | Effect |
 |---|---|
 | `visible_in_mission` | The point is drawn in-game and target-in-front can pick it up. A hidden point is drawn only in the editor, can't stay targeted (clearing the flag drops it as the player's target), and isn't shown on the escort list. Same as `VisibleInMission` in [Lua](OFP-Lua-Scripting#coordinatepoint-object). |
-| `always_render_labels` | While the point is visible, the HUD draws its display name and group beside it even when it isn't targeted. Same as `AlwaysRenderLabels` in [Lua](OFP-Lua-Scripting#coordinatepoint-object). |
+| `always_render_labels` | While the point is visible, the HUD draws its display name and category beside it even when it isn't targeted. Same as `AlwaysRenderLabels` in [Lua](OFP-Lua-Scripting#coordinatepoint-object). |
 
 - The flags are the same ones the mission file's `+Flags:` field uses (see [coordinate_points.tbl](coordinate_points.tbl#using-shapes-in-a-mission)).
 - In multiplayer, the change is sent to all clients.
