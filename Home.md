@@ -4,6 +4,7 @@ The catalog of what OFP delivers beyond stock SCP.
 
 ## Documentation
 
+- [Using OFP with Knossos.NET](Using-OFP-with-Knossos.NET): switch a mod to the OFP engine in Knossos.NET
 - [OFP Tables](OFP-Tables): directory of OFP-only tables and OFP additions to existing tables
   - [coordinate_points.tbl](coordinate_points.tbl): custom shapes for coordinate points
   - [editor.tbl](editor.tbl): editor settings and typed custom data fields for missions, campaigns and ships (editor only)

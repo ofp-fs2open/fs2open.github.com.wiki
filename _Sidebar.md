@@ -1,5 +1,8 @@
 **[OFP Wiki Home](Home)**
 
+**Getting Started**
+- [Using OFP with Knossos.NET](Using-OFP-with-Knossos.NET)
+
 **Features**
 - [Engine](Home#engine)
 - [QtFRED](Home#qtfred)
