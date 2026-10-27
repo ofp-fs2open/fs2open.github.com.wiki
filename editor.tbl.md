@@ -1,6 +1,6 @@
 > **Revision information**
-> OFP Revision: [82e03a2](https://github.com/ofp-fs2open/fs2open.github.com/commit/82e03a201)
-> *Please update the revision when the page is updated. If your edit had nothing to do with new code entries, please do not edit the revision.*
+> OFP Revision: [#43](https://github.com/ofp-fs2open/fs2open.github.com/pull/43)
+> *Set the revision to your PR when your PR changes what this page documents. Leave it alone for edits that only fix or improve the documentation.*
 
 <details>
 <summary><b>List of OFP tables and related code files</b></summary>
@@ -13,7 +13,14 @@
 | [editor.tbl](editor.tbl)\* | /mission/missionparse.cpp |
 | [generated_nebula.tbl](generated_nebula.tbl)\* | /starfield/nebula.cpp |
 
-See [OFP Tables](OFP-Tables) for OFP additions to existing SCP tables.
+SCP tables with OFP additions:
+
+| Table | Code |
+|---|---|
+| [props.tbl](props.tbl)\* | /prop/prop.cpp |
+| [species.tbl](species.tbl)\* | /menuui/techmenu.cpp |
+
+See [OFP Tables](OFP-Tables) for the full list.
 </details>
 
 The **editor.tbl** configures the mission editors for a mod: editor **settings**, and the **custom data** fields the mod expects its missions, campaigns and ships to use (each field's name, type, default value and description).

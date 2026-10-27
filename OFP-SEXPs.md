@@ -1,6 +1,6 @@
 > **Revision information**
-> OFP Revision: [aac4194](https://github.com/ofp-fs2open/fs2open.github.com/commit/aac4194d3)
-> *Please update the revision when the page is updated. If your edit had nothing to do with new code entries, please do not edit the revision.*
+> OFP Revision: [#36](https://github.com/ofp-fs2open/fs2open.github.com/pull/36)
+> *Set the revision to your PR when your PR changes what this page documents. Leave it alone for edits that only fix or improve the documentation.*
 
 This page lists the SEXP operators that exist only in OFP, and the OFP changes to existing SCP operators. Every other operator works in OFP exactly as documented on the [FreeSpace Wiki SEXP page](https://wiki.hard-light.net/index.php/SEXP). Only the differences are listed here.
 
@@ -231,7 +231,7 @@ The objects the texture is replaced on (the third argument onward) can include p
 
 - On a prop that is in the mission, the change applies immediately to the prop's model, as it does for a ship already in the mission.
 - On a prop that hasn't spawned yet, the replacement is queued and applied when the prop spawns.
-- For a replacement set in the table instead, see [props.tbl: Texture replacement](OFP-Tables#propstbl-texture-replacement).
+- For a replacement set in the table instead, see [props.tbl: Texture replacement](props.tbl#texture-replacement).
 
 ### activate-glow-maps / deactivate-glow-maps
 
