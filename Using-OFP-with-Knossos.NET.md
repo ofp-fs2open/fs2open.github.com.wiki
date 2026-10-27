@@ -25,4 +25,4 @@ That's it. Your mod now runs on OFP, and QtFRED opened for the mod is OFP's QtFR
 
 - **Switching back:** repeat step 2 and replace **Open Freespace Project [ OFP ]** with **FSO [ FSO ]**.
 - **Newer OFP builds:** when a new OFP build comes out, download it from **Custom Builds** the same way.
-- **Missions made with OFP features:** a mission that uses an OFP-only feature needs OFP to play it. See [OFP Features](Home) for what OFP adds.
+- **Missions made with OFP features:** a mission that uses an OFP-only feature needs OFP to play it. See [OFP Features](OFP-Features) for what OFP adds.

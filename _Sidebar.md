@@ -7,9 +7,10 @@
 - [Building OFP on Mac](Building-OFP-on-Mac)
 
 **Features**
-- [Engine](Home#engine)
-- [QtFRED](Home#qtfred)
-- [Bug Fixes](Home#bug-fixes)
+- [OFP Features](OFP-Features)
+  - [Engine](OFP-Engine-Features)
+  - [QtFRED](OFP-QtFRED-Features)
+  - [Bug Fixes](OFP-Bug-Fixes)
 
 **Tables**
 - [OFP Tables](OFP-Tables)
