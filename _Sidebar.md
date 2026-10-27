@@ -3,6 +3,8 @@
 **Getting Started**
 - [Using OFP with Knossos.NET](Using-OFP-with-Knossos.NET)
 - [Building OFP on Windows](Building-OFP-on-Windows)
+- [Building OFP on Linux](Building-OFP-on-Linux)
+- [Building OFP on Mac](Building-OFP-on-Mac)
 
 **Features**
 - [Engine](Home#engine)

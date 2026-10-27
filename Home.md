@@ -6,6 +6,7 @@ The catalog of what OFP delivers beyond stock SCP.
 
 - [Using OFP with Knossos.NET](Using-OFP-with-Knossos.NET): switch a mod to the OFP engine in Knossos.NET
 - [Building OFP on Windows](Building-OFP-on-Windows): set up Visual Studio, CMake and Qt to build OFP from source
+- [Building OFP on Linux](Building-OFP-on-Linux) and [Building OFP on Mac](Building-OFP-on-Mac): the same for Linux and macOS
 - [OFP Tables](OFP-Tables): directory of OFP-only tables and OFP additions to existing tables
   - [coordinate_points.tbl](coordinate_points.tbl): custom shapes for coordinate points
   - [editor.tbl](editor.tbl): editor settings and typed custom data fields for missions, campaigns and ships (editor only)

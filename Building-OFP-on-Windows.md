@@ -1,6 +1,6 @@
 # Building OFP on Windows
 
-This page sets up a Windows machine to build OFP's engine and QtFRED from source with Visual Studio. It's based on SCP's [Building on Windows](https://github.com/scp-fs2open/fs2open.github.com/wiki/Building-on-Windows) page, updated for current tools. For Linux and Mac, SCP's [Building on Linux](https://github.com/scp-fs2open/fs2open.github.com/wiki/Building-on-Linux) and [Building on Mac](https://github.com/scp-fs2open/fs2open.github.com/wiki/Building-on-Mac) pages still apply.
+This page sets up a Windows machine to build OFP's engine and QtFRED from source with Visual Studio. It's based on SCP's [Building on Windows](https://github.com/scp-fs2open/fs2open.github.com/wiki/Building-on-Windows) page, updated for current tools. For other systems see [Building OFP on Linux](Building-OFP-on-Linux) and [Building OFP on Mac](Building-OFP-on-Mac).
 
 If you only want to play or make a mod with OFP, you don't need any of this: see [Using OFP with Knossos.NET](Using-OFP-with-Knossos.NET).
 
